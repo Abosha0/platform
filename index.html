@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الحاسب الآلي | تسجيل الدخول</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- استدعاء خط Cairo من Google Fonts لشكل احترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<style>
+    /* إعادة ضبط عامة للأساسيات */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    /* كارت تسجيل الدخول */
+    .login-container {
+        padding: 35px 30px;
+        width: 100%;
+        max-width: 440px;
+        border-radius: 24px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .login-container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(139, 92, 246, 0.14));
+        pointer-events: none;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-header h2 {
+        color: #38bdf8;
+        font-size: 1.9rem;
+        margin-bottom: 8px;
+        text-shadow: 0 6px 18px rgba(56, 189, 248, 0.2);
+    }
+
+    .login-header p {
+        color: #94a3b8;
+        font-size: 0.95rem;
+    }
+
+    /* حقول المدخلات */
+    .login-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .input-group label {
+        font-size: 0.9rem;
+        color: #cbd5e1;
+        font-weight: 600;
+    }
+
+    .input-group input {
+        background: rgba(2, 6, 23, 0.62);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 12px;
+        padding: 13px 15px;
+        color: #fff;
+        font-size: 1rem;
+        outline: none;
+    }
+
+    .input-group input:focus {
+        border-color: #38bdf8;
+    }
+
+    /* رسالة الخطأ */
+    .error-message {
+        color: #f87171;
+        background-color: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        text-align: center;
+        display: none;
+    }
+
+    /* زر الدخول */
+    .submit-btn {
+        background: linear-gradient(135deg, #0284c7, #2563eb);
+        color: #ffffff;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(135deg, #0369a1, #1d4ed8);
+    }
+
+    .submit-btn:active {
+        transform: scale(0.98);
+    }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 0.8rem;
+        color: #64748b;
+    }
+
+    /* تحسينات عامة للموبايل والشاشات الصغيرة */
+    @media (max-width: 600px) {
+        body {
+            padding: 10px;
+            /* تقليل الهوامش الخارجية */
+        }
+
+        /* تحويل الصفوف إلى أعمدة في النماذج */
+        .input-row {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* ضبط الحاويات الرئيسية */
+        .dashboard-header,
+        .form-card,
+        .login-container,
+        .student-card {
+            padding: 15px;
+            width: 100%;
+        }
+
+        /* جعل الهيدر ينزل تحت بعضه لو المساحة ضيقة */
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        /* ضبط عرض كارت الطالب في الموبايل */
+        .student-card {
+            width: 100%;
+            max-width: 350px;
+        }
+
+        /* تصغير حجم الخطوط قليلاً لتناسب الشاشة */
+        .dashboard-header h2,
+        .login-header h2 {
+            font-size: 1.3rem;
+        }
+    }
+</style>
+
+<body>
+
+<div class="login-container">
+    <div class="login-header">
+        <h2>منصة الحاسب الآلي 💻</h2>
+        <p>أهلاً بك! يرجى إدخال بياناتك للدخول</p>
+    </div>
+
+    <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+        <div class="input-group">
+            <label for="userCode">كود الطالب</label>
+            <!-- أضفنا onkeydown للتحويل مع Enter -->
+            <input type="text" id="userCode" placeholder="أدخل كودك هنا" autocomplete="off" onkeydown="handleEnterKey(event, 'userPassword')">
+        </div>
+
+        <div class="input-group">
+            <label for="userPassword">كلمة السر</label>
+            <!-- أضفنا onkeydown للتحويل للزر أو التقديم مع Enter -->
+            <input type="password" id="userPassword" placeholder="••••" autocomplete="off" onkeydown="handleEnterKey(event, 'submitBtn')">
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            كود الطالب أو كلمة السر غير صحيحة
+        </div>
+
+        <button type="button" id="submitBtn" onclick="handleLogin()" class="submit-btn">
+            تسجيل الدخول
+        </button>
+    </form>
+
+    <div class="login-footer">
+        <p>إذا واجهت مشكلة في الدخول، تواصل مع ميسر المادة</p>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+    <script src="background-ornaments.js"></script>
+</body>
+
+</html>
